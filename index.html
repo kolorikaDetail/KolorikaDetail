@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Detailing CRM — PWA Prototype</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0f62fe"/>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <h1>Detailing CRM</h1>
+      <div class="meta">PWA prototype — офлайн, фото, отчёты</div>
+    </header>
+    <main class="main">
+      <section class="controls">
+        <input id="search" placeholder="Поиск ФИО / телефон / авто" />
+        <button id="newBtn">Новый заказ</button>
+        <button id="exportBtn" class="ghost">Экспорт</button>
+      </section>
+
+      <section class="layout">
+        <aside class="sidebar">
+          <h3>Заказы <span id="count">0</span></h3>
+          <div id="ordersList" class="orders"></div>
+        </aside>
+        <section class="content">
+          <div class="card">
+            <h2 id="formTitle">Новый заказ</h2>
+            <div class="grid">
+              <div><label>ФИО</label><input id="fio" /></div>
+              <div><label>Телефон</label><input id="phone" /></div>
+              <div><label>Авто</label><input id="car" /></div>
+              <div><label>Год</label><input id="year" /></div>
+              <div><label>Услуги</label><div id="services" class="chips"></div></div>
+              <div><label>Статус</label><select id="status"><option>Новый</option><option>В работе</option><option>Завершён</option></select></div>
+              <div style="grid-column:1/3"><label>Комментарии</label><textarea id="notes"></textarea></div>
+              <div><label>Фото До</label><input id="photoBefore" type="file" accept="image/*" capture="environment" multiple></div>
+              <div><label>Фото После</label><input id="photoAfter" type="file" accept="image/*" capture="environment" multiple></div>
+            </div>
+            <div class="actions">
+              <button id="saveBtn">Сохранить</button>
+              <button id="deleteBtn" class="danger" style="display:none">Удалить</button>
+              <button id="reportsBtn" class="ghost">Отчёты</button>
+            </div>
+          </div>
+
+          <div class="card" id="previewCard">
+            <h3>Превью</h3>
+            <div id="preview"></div>
+          </div>
+
+          <div class="card" id="reportsCard" style="display:none">
+            <h3>Отчёты</h3>
+            <div id="reports"></div>
+          </div>
+        </section>
+      </section>
+    </main>
+    <footer class="footer">Данные хранятся локально. Экспорт для резервного копирования.</footer>
+  </div>
+<script src="app.js" defer></script>
+<script>
+// register service worker
+if('serviceWorker' in navigator){
+  window.addEventListener('load', ()=>{
+    navigator.serviceWorker.register('sw.js').then(()=>console.log('SW registered')).catch(e=>console.warn('SW failed', e))
+  })
+}
+</script>
+</body>
+</html>
